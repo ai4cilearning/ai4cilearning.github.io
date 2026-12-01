@@ -11,26 +11,7 @@ const NEWS = [
   },
   {
     title: '2nd Learning Together Co-Design Workshop, Who Should AI Be in the Team? Co-designing Inclusive Human–AI Collaboration, co-located with the International Symposium on AI-Empowered Innovation and Development in Teacher Education, Zhuhai, China, 28 November 2026.',
-  },
-  {
-    title: '2nd Learning Together Co-Design Workshop, Who Should AI Be in the Team? Co-designing Inclusive Human–AI Collaboration, co-located with the International Symposium on AI-Empowered Innovation and Development in Teacher Education, Zhuhai, China, 28 November 2026.',
-  },
-  {
-    title: '2nd Learning Together Co-Design Workshop, Who Should AI Be in the Team? Co-designing Inclusive Human–AI Collaboration, co-located with the International Symposium on AI-Empowered Innovation and Development in Teacher Education, Zhuhai, China, 28 November 2026.',
-  },
-  {
-    title: '2nd Learning Together Co-Design Workshop, Who Should AI Be in the Team? Co-designing Inclusive Human–AI Collaboration, co-located with the International Symposium on AI-Empowered Innovation and Development in Teacher Education, Zhuhai, China, 28 November 2026.',
-  },
-  {
-    title: '2nd Learning Together Co-Design Workshop, Who Should AI Be in the Team? Co-designing Inclusive Human–AI Collaboration, co-located with the International Symposium on AI-Empowered Innovation and Development in Teacher Education, Zhuhai, China, 28 November 2026.',
-  },
-  {
-    title: '1st Learning Together Co-Design Workshop, Who Should AI Be in the Team? Co-designing Inclusive Human–AI Collaboration, held as part of the first Asia-Europe Education Next Fellowship (ASEFNextEd1) Conference, co-located with the UNU Macau AI Conference 2026, Macau SAR, China, 26 November 2026.',
-    links: [
-      { text: 'Who Should AI Be in the Team? Co-designing Inclusive Human–AI Collaboration', href: 'https://unu.edu/macau/aiconf2026/program/workshop/asef-programme-workshop-human-ai-collaboration-who-should-ai-be-team-co-designing' },
-      { text: 'UNU Macau AI Conference 2026', href: 'https://unu.edu/macau/aiconf2026' },
-    ],
-  },
+  }
 ];
 
 // Shown a few at a time, with page numbers underneath.
@@ -41,7 +22,7 @@ const escNews = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<'
 const inlineLink = 'underline decoration-slate-300 underline-offset-4 transition-colors hover:text-brand-700 hover:decoration-brand-700';
 
 const newsItemHtml = ({ title, href, links = [] }) => {
-  const text = 'font-display text-lg font-semibold leading-snug tracking-tight text-slate-950 sm:text-xl';
+  const text = 'font-display text-md font-semibold leading-snug tracking-tight text-slate-950 sm:text-xl';
   // The &nbsp; keeps the arrow on the same line as the last word.
   if (href) return `<li>
   <a href="${escNews(href)}" target="_blank" rel="noopener" class="group ${text} transition-colors hover:text-brand-700">${escNews(title)}&nbsp;<span class="text-slate-400 transition-colors group-hover:text-brand-700" aria-hidden="true">↗</span></a>
