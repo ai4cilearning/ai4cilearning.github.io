@@ -6,7 +6,7 @@ const SITE_NAME = 'Learning Together';
 const NAV_LINKS = [
   { id: 'about-project', label: 'About' },
   { id: 'research-questions', label: 'Research' },
-  { page: 'news.html', label: 'News' },
+  { id: 'news', label: 'News' },
   { id: 'team', label: 'Team' },
   { id: 'partners', label: 'Partners' },
   { id: 'contact', label: 'Contact' },
