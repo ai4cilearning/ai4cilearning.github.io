@@ -11,11 +11,10 @@ const NEWS = [
   },
   {
     title: '2nd Learning Together Co-Design Workshop, Who Should AI Be in the Team? Co-designing Inclusive Human–AI Collaboration, co-located with the International Symposium on AI-Empowered Innovation and Development in Teacher Education, Zhuhai, China, 28 November 2026.',
-  },
+  }
 ];
 
 // Shown a few at a time, with page numbers underneath.
-// The page number is kept in the address (?page=2), so it can be shared and the back button works.
 const NEWS_PER_PAGE = 5;
 
 const escNews = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -23,7 +22,7 @@ const escNews = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<'
 const inlineLink = 'underline decoration-slate-300 underline-offset-4 transition-colors hover:text-brand-700 hover:decoration-brand-700';
 
 const newsItemHtml = ({ title, href, links = [] }) => {
-  const text = 'font-display text-lg font-semibold leading-snug tracking-tight text-slate-950 sm:text-xl';
+  const text = 'font-display text-md font-semibold leading-snug tracking-tight text-slate-950 sm:text-xl';
   // The &nbsp; keeps the arrow on the same line as the last word.
   if (href) return `<li>
   <a href="${escNews(href)}" target="_blank" rel="noopener" class="group ${text} transition-colors hover:text-brand-700">${escNews(title)}&nbsp;<span class="text-slate-400 transition-colors group-hover:text-brand-700" aria-hidden="true">↗</span></a>
@@ -46,11 +45,6 @@ function initNews() {
   list.innerHTML = html;
   const items = [...list.children];
   const pageCount = Math.ceil(items.length / NEWS_PER_PAGE);
-
-  const pageFromUrl = () => {
-    const n = parseInt(new URLSearchParams(window.location.search).get('page'), 10);
-    return Math.min(Math.max(n || 1, 1), Math.max(pageCount, 1));
-  };
 
   const button = (label, page, { current = false, disabled = false, aria = '' } = {}) => {
     const look = current
@@ -81,17 +75,11 @@ function initNews() {
   nav.addEventListener('click', (e) => {
     const b = e.target.closest('button[data-page]');
     if (!b || b.disabled) return;
-    const page = Number(b.dataset.page);
-    const url = new URL(window.location.href);
-    if (page === 1) url.searchParams.delete('page');
-    else url.searchParams.set('page', page);
-    history.pushState(null, '', url);
-    show(page);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    show(Number(b.dataset.page));
+    document.getElementById('news').scrollIntoView();
   });
 
-  window.addEventListener('popstate', () => show(pageFromUrl()));
-  show(pageFromUrl());
+  show(1);
 }
 
-document.addEventListener('DOMContentLoaded', initNews);
+(window.sectionsReady || Promise.resolve()).then(initNews);
